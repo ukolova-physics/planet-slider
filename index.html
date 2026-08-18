@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Твой вес на разных планетах</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <section class="stage" aria-label="Слайдер планет">
+      <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+
+      <div class="names" id="names" aria-hidden="true"></div>
+
+      <div class="carousel" id="carousel" tabindex="0" role="group" aria-label="Выбор небесного тела"></div>
+
+      <div class="stage-bottom">
+        <button class="nav-btn" id="prev" type="button" aria-label="Предыдущее небесное тело">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="description" id="description"></p>
+        <button class="nav-btn" id="next" type="button" aria-label="Следующее небесное тело">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <header class="panel-head">
+        <h1>Твоя масса</h1>
+        <p class="panel-sub">Она одинакова на любой планете</p>
+      </header>
+
+      <div class="field">
+        <label class="field-label" for="mass">Килограммы</label>
+        <div class="mass-input">
+          <button class="step" id="massMinus" type="button" aria-label="Уменьшить массу">−</button>
+          <input id="mass" type="text" inputmode="decimal" autocomplete="off" value="50">
+          <button class="step" id="massPlus" type="button" aria-label="Увеличить массу">+</button>
+        </div>
+        <input id="massRange" class="range" type="range" value="50" aria-label="Масса тела, кг">
+      </div>
+
+      <p class="formula">P = m<span class="dot">·</span>g</p>
+
+      <dl class="readout">
+        <div class="row">
+          <dt>Твоя масса:</dt>
+          <dd id="outMass">50 кг</dd>
+        </div>
+        <div class="row">
+          <dt><i>g</i> <span id="outWhere">на Земле</span>:</dt>
+          <dd id="outG">9,8 Н/кг</dd>
+        </div>
+        <div class="row row-total">
+          <dt>
+            Это твой вес
+            <span class="hint">с такой силой ты давишь на эту планету</span>
+          </dt>
+          <dd id="outWeight">490 Н</dd>
+        </div>
+      </dl>
+
+      <p class="calc" id="calc"></p>
+      <p class="compare" id="compare"></p>
+    </aside>
+  </div>
+
+  <script src="planets.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
